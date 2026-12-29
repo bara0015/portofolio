@@ -1019,7 +1019,12 @@
       }
     }
     stage.addEventListener('pointerdown', e => {
-      dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId);
+      // Let project links receive their native click/navigation behavior.
+      // The showcase drag handler must not capture pointer events from links.
+      if (e.target.closest('a, button, input, textarea, select')) return;
+      dragging = true;
+      lastX = e.clientX;
+      if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
     });
     stage.addEventListener('pointermove', e => {
       if (!dragging) return;
